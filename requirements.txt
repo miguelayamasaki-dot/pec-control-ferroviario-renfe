@@ -1,0 +1,6 @@
+streamlit>=1.30
+pandas>=2.0
+requests>=2.31
+pytest>=8.0
+# Opcional, solo para el modo "anthropic" del agente:
+# anthropic>=0.40

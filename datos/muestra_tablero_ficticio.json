@@ -1,0 +1,65 @@
+{
+  "departures": [
+    {
+      "stationCode": "99001",
+      "trainCode": "DEMO01",
+      "plannedTime": 1796897700000,
+      "delayMinutes": 0,
+      "circulationState": "Simulación"
+    },
+    {
+      "stationCode": "99001",
+      "trainCode": "DEMO03",
+      "plannedTime": 1796898540000,
+      "delayMinutes": 16,
+      "circulationState": "Simulación"
+    },
+    {
+      "stationCode": "99001",
+      "trainCode": "DEMO05",
+      "plannedTime": 1796899380000,
+      "delayMinutes": 65,
+      "circulationState": "Simulación"
+    },
+    {
+      "stationCode": "99001",
+      "trainCode": "DEMO07",
+      "plannedTime": 1796900220000,
+      "delayMinutes": null,
+      "circulationState": "Simulación"
+    }
+  ],
+  "arrivals": [
+    {
+      "stationCode": "99001",
+      "trainCode": "DEMO02",
+      "plannedTime": 1796898120000,
+      "delayMinutes": 6,
+      "circulationState": "Simulación"
+    },
+    {
+      "stationCode": "99001",
+      "trainCode": "DEMO04",
+      "plannedTime": 1796898960000,
+      "delayMinutes": 32,
+      "circulationState": "Simulación"
+    },
+    {
+      "stationCode": "99001",
+      "trainCode": "DEMO06",
+      "plannedTime": 1796899800000,
+      "delayMinutes": 4,
+      "circulationState": "Simulación"
+    },
+    {
+      "stationCode": "99001",
+      "trainCode": "DEMO08",
+      "plannedTime": 1796900640000,
+      "delayMinutes": 11,
+      "circulationState": "Simulación"
+    }
+  ],
+  "updatedAt": 1796896800000,
+  "source": "ficticio",
+  "mode": "demo"
+}
