@@ -30,7 +30,7 @@ explicativa se redacta aparte.
 
 ## Requisitos
 
-- macOS con Python 3.10 o superior.
+- Python 3.10 o superior. Hay instrucciones para macOS, Linux y Windows (PowerShell).
 - La primera instalación (`pip install`) sí necesita conexión.
 - Después, el panel funciona sin conexión en modo offline con las
   muestras locales incluidas en `datos/`. Excepción: el mapa base de la vista
@@ -38,28 +38,45 @@ explicativa se redacta aparte.
   ven los puntos de los trenes sin la geografía de fondo (las demás
   vistas funcionan igual).
 
-## Instalación y ejecución (Mac)
+## Instalación y ejecución
+
+Abre una terminal en la carpeta raíz del proyecto, donde están `requirements.txt` y `app/`.
+
+### macOS y Linux
 
 ```bash
-cd pec-control-ferroviario
 python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-streamlit run app/panel.py
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m streamlit run app/panel.py
 ```
 
-El navegador se abre en http://localhost:8501 con cinco pestañas:
-Estado de la red (mapa), Retrasos, Incidencias, Consulta y
-Monitorización.
+### Windows (PowerShell)
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app/panel.py
+```
+
+Si no tienes el lanzador `py`, usa `python -m venv .venv` en la primera línea. Comprueba que ese comando usa Python 3.10 o superior. Puedes usar el Python de `.venv` directamente: no necesitas activar el entorno ni cambiar la política de ejecución de PowerShell. Los comandos de Windows no se han probado en ese sistema.
+
+Abre la URL local que indique Streamlit (normalmente http://localhost:8501). El panel tiene cinco pestañas: Estado de la red (mapa), Retrasos, Incidencias, Consulta y Monitorización.
 
 ## Pruebas
 
+Usa el mismo Python del entorno virtual, desde la raíz del proyecto:
+
 ```bash
-python3 -m pytest pruebas/ -q
+# macOS y Linux
+.venv/bin/python -m pytest pruebas/ -q
 ```
 
-Las pruebas no necesitan red ni clave de Anthropic: usan las muestras locales de
-`datos/` y el agente de reglas.
+```powershell
+# Windows (PowerShell)
+.\.venv\Scripts\python.exe -m pytest pruebas/ -q
+```
+
+Las pruebas no necesitan red ni clave de Anthropic: usan las muestras locales de `datos/`, el agente de reglas y un cliente Anthropic simulado.
 
 ## Datos en directo
 
@@ -88,11 +105,11 @@ elaboración, no las fuentes originales ni la cartografía de terceros. El
 repositorio no redistribuye las capturas de RadarDeTrenes. Este proyecto no está
 respaldado por Renfe, ADIF ni RadarDeTrenes.
 
-## Activar el agente de Anthropic (opcional, con coste)
+## Activar el agente de Anthropic (opcional, con coste; ejemplo para macOS con zsh)
 
 1. No actives este modo hasta confirmar el presupuesto y comprobar el límite
-   aplicable en Claude Console. La suscripción a Claude no incluye la API.
-2. Con el entorno virtual activo, instala el SDK:
+   aplicable en Claude Console. En esta configuración, el uso de la API se gestiona y factura por separado en Claude Console.
+2. En macOS con zsh, activa el entorno con `source .venv/bin/activate` e instala el SDK:
    `python -m pip install 'anthropic>=0.40'`.
 3. Usa una clave de la API de Anthropic en la variable de entorno
    `ANTHROPIC_API_KEY`. En el shell zsh de macOS, introdúcela sin mostrarla:
@@ -122,10 +139,6 @@ datos/          muestras locales y protocolos de la base documental
 pruebas/        pruebas unitarias de cada componente
 ```
 
-## Lo que queda por verificar antes de la entrega
+## Pruebas y límites
 
-- Activar el modo `anthropic` y probarlo (requiere activar facturación y
-  el límite de gasto en la consola: decisión del usuario).
-- Confirmar contra la versión en vigor del enunciado en Blackboard que
-  los componentes pedidos son estos.
-- Revisar el panel en el Mac y anotar dudas para la memoria explicativa.
+La versión pública pasó 49 pruebas automatizadas y una prueba del panel en Linux. Se verificó una consulta real con Claude: eligió la herramienta de búsqueda y citó los protocolos recuperados. En macOS se probó la versión inicial en modo local, no esta copia pública. Las posiciones guardadas son datos oficiales de Renfe; el tablero y las alertas de ejemplo son simulados. No se verificó la API ferroviaria en directo en esta versión.
